@@ -1,7 +1,268 @@
-echo "# jana-daar-lens-portfolio" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/sinchanjana25/jana-daar-lens-portfolio.git
-git push -u origin main
+"use client";
+import React, { useState } from 'react';
+import Head from 'next/head';
+import Image from 'next/image';
+import { Instagram, Youtube, Camera, MapPin, User } from 'lucide-react';
+
+// --- CONFIGURATION & DATA ---
+
+// 1. Your Custom Color Palette (Tailwind Arbitrary Values used below)
+// Background: #121212 (Foggy Charcoal)
+// Text: #f0e7db (Warm Cream)
+// Accent: #cda434 (Taxi Gold)
+
+// 2. The Portfolio Data
+// I have categorized your images based on our analysis.
+const photos = [
+  {
+    id: 1,
+    src: "/images/5th Edit.jpg", // Make sure this matches your file name exactly
+    alt: "Taxi on foggy road",
+    category: "Street Photography",
+    width: 600,
+    height: 400
+  },
+  {
+    id: 2,
+    src: "/images/Ajunpur 1.jpg",
+    alt: "Durga Idol",
+    category: "Portrait",
+    width: 400,
+    height: 600
+  },
+  {
+    id: 3,
+    src: "/images/Banaras Boat 2.jpg",
+    alt: "Birds over water",
+    category: "Landscape",
+    width: 600,
+    height: 350
+  },
+  {
+    id: 4,
+    src: "/images/Edited 3.jpg",
+    alt: "Ganga Aarti",
+    category: "Portrait",
+    width: 400,
+    height: 600
+  },
+  {
+    id: 5,
+    src: "/images/Imambara 3.jpg",
+    alt: "Rickshaw Puller",
+    category: "Street Photography",
+    width: 400,
+    height: 600
+  },
+  {
+    id: 6,
+    src: "/images/Manikarnika2.1.jpg",
+    alt: "Varanasi Ghats",
+    category: "Travel",
+    width: 400,
+    height: 600
+  },
+  {
+    id: 7,
+    src: "/images/Mullick Ghat 1.jpg",
+    alt: "Flower Seller",
+    category: "Street Photography",
+    width: 400,
+    height: 500
+  },
+  {
+    id: 8,
+    src: "/images/Sikkim 4.jpg",
+    alt: "Buddha Statue",
+    category: "Landscape",
+    width: 400,
+    height: 500
+  },
+  {
+    id: 9,
+    src: "/images/Victoria 1.jpg",
+    alt: "Victoria Memorial",
+    category: "Landscape",
+    width: 500,
+    height: 500
+  }
+];
+
+const categories = ["All", "Street Photography", "Landscape", "Travel", "Portrait"];
+
+export default function Portfolio() {
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  // Filter Logic
+  const filteredPhotos = activeCategory === "All" 
+    ? photos 
+    : photos.filter(photo => photo.category === activeCategory);
+
+  return (
+    <div className="min-h-screen bg-[#121212] text-[#f0e7db] font-sans selection:bg-[#cda434] selection:text-black">
+      <Head>
+        <title>jana_daar_lens | Cinematic Photography</title>
+        <meta name="description" content="Portfolio of jana_daar_lens - Street, Travel, and Portrait Photography" />
+      </Head>
+
+      {/* --- HERO SECTION --- */}
+      <header className="relative h-screen flex flex-col justify-center items-center overflow-hidden">
+        
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 z-0 opacity-40">
+           {/* We use the Victoria image as a placeholder background. Replace with your favorite wide shot. */}
+           <Image 
+             src="/images/Victoria 1.jpg" 
+             alt="Hero Background" 
+             fill
+             className="object-cover"
+             priority
+           />
+           <div className="absolute inset-0 bg-gradient-to-b from-[#121212]/80 via-[#121212]/50 to-[#121212]" />
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 text-center px-4 animate-fade-in-up">
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-4 text-[#f0e7db]">
+            jana_daar_lens
+          </h1>
+          <p className="text-lg md:text-2xl text-gray-400 mb-8 font-serif italic">
+            Capturing the cinematic soul of the streets.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a 
+              href="https://www.instagram.com/jana_daar_lens/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 px-8 py-3 bg-[#cda434] text-[#121212] font-bold rounded-full hover:bg-opacity-90 transition-transform hover:scale-105"
+            >
+              <Instagram size={20} />
+              Follow on Instagram
+            </a>
+            <button className="flex items-center justify-center gap-2 px-8 py-3 border border-[#f0e7db] text-[#f0e7db] font-medium rounded-full hover:bg-[#f0e7db] hover:text-[#121212] transition-colors">
+              <Youtube size={20} />
+              YouTube Channel
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* --- ABOUT SECTION --- */}
+      <section className="py-20 px-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          {/* Profile Image Area */}
+          <div className="relative aspect-[3/4] md:aspect-[4/5] w-full max-w-md mx-auto">
+             <div className="absolute inset-0 border-2 border-[#cda434] translate-x-4 translate-y-4 rounded-sm"></div>
+             {/* Using the Aarti photo as a profile representation - highly atmospheric */}
+             <div className="relative h-full w-full overflow-hidden rounded-sm">
+                <Image 
+                  src="/images/Edited 3.jpg" 
+                  alt="Profile" 
+                  fill
+                  className="object-cover"
+                />
+             </div>
+          </div>
+          
+          {/* Bio Text */}
+          <div className="space-y-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#cda434]">Behind the Lens</h2>
+            <div className="h-1 w-20 bg-[#f0e7db] opacity-50"></div>
+            <p className="text-lg leading-relaxed text-gray-300 font-serif">
+              I am a photographer obsessed with the cinematic quality of everyday life. 
+              From the foggy streets of Kolkata to the spiritual energy of Varanasi, 
+              I seek to capture the stories, light, and shadows that define a place and its people.
+            </p>
+            <p className="text-lg leading-relaxed text-gray-300 font-serif">
+              My work is a documentary of the world as I see it—rich, contrasting, and full of soul. 
+              Whether it's a fleeting moment on a busy street or the timeless stillness of a landscape, 
+              I aim to freeze time in its most evocative form.
+            </p>
+            
+            <div className="pt-4 flex gap-6 text-[#cda434]">
+               <div className="flex items-center gap-2">
+                 <Camera size={18} /> <span>Cinematic</span>
+               </div>
+               <div className="flex items-center gap-2">
+                 <MapPin size={18} /> <span>Travel</span>
+               </div>
+               <div className="flex items-center gap-2">
+                 <User size={18} /> <span>Portrait</span>
+               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- PORTFOLIO SECTION --- */}
+      <section className="py-20 px-4 bg-[#1a1a1a]">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-12">Selected Works</h2>
+          
+          {/* Filter Tabs */}
+          <div className="flex flex-wrap justify-center gap-4 mb-12">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-6 py-2 rounded-full text-sm uppercase tracking-wider transition-all duration-300
+                  ${activeCategory === cat 
+                    ? "bg-[#cda434] text-[#121212] font-bold shadow-lg shadow-orange-900/20" 
+                    : "bg-[#121212] text-gray-400 hover:text-[#f0e7db] border border-gray-800"
+                  }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* Masonry-style Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredPhotos.map((photo) => (
+              <div 
+                key={photo.id} 
+                className="group relative break-inside-avoid overflow-hidden rounded-sm bg-[#121212] border border-gray-800"
+              >
+                {/* Image Container */}
+                <div className="relative w-full h-auto">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
+                    style={{ objectFit: 'cover' }}
+                  />
+                  
+                  {/* Hover Overlay */}
+                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                    <span className="text-[#cda434] text-xs uppercase tracking-widest font-bold mb-1">
+                      {photo.category}
+                    </span>
+                    <h3 className="text-xl font-medium text-white">
+                      {photo.alt}
+                    </h3>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          {/* Empty State if filter returns nothing */}
+          {filteredPhotos.length === 0 && (
+             <div className="text-center py-20 text-gray-500">
+               No photos found in this category.
+             </div>
+          )}
+
+        </div>
+      </section>
+
+      {/* --- FOOTER --- */}
+      <footer className="py-12 text-center text-gray-500 text-sm border-t border-gray-800">
+        <p>&copy; {new Date().getFullYear()} jana_daar_lens. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
